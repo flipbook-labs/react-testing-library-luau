@@ -1,5 +1,5 @@
-local FlipbookBatteries = require("@lpm/flipbook-batteries@v0.13.1")
-local cli = require("@lpm/batteries@v1.0.1-nightly.20261115/cli")
+local FlipbookBatteries = require("@lpm/flipbook-batteries@v0.14.0")
+local cli = require("@lpm/batteries@v1.0.1-nightly.20261219/cli")
 local fs = require("@std/fs")
 
 local project = require("@repo/project")
@@ -49,10 +49,12 @@ local function build()
 		})
 	end
 
-	-- The package root module. Generated (not darklua-processed) because it
-	-- must use Roblox-style requires relative to the published mount, where
-	-- dist/ is the package root and Wally's dependency links live one level
-	-- above it.
+	--[[
+		The package root module. Generated (not darklua-processed) because it
+		must use Roblox-style requires relative to the published mount, where
+		dist/ is the package root and Wally's dependency links live one level
+		above it.
+	]]
 	fs.writeStringToFile(
 		`{project.BUILD_PATH}/init.luau`,
 		table.concat({

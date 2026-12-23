@@ -1,9 +1,11 @@
--- The single dynamic boundary onto react-roblox's test internals. Everything
--- here is `unknown`-vetted: react-roblox exports the internals object (the
--- same channel upstream React DOM exposes for testing tools — RTL-js depends
--- on its equivalent) but publishes no types for it, so we declare the minimal
--- shape we consume and verify with runtime checks. Validated against
--- react-roblox 17.2.1 by the Phase 0 spike; see docs/EVENT_DISPATCH.md.
+--[[
+	The single dynamic boundary onto react-roblox's test internals. Everything
+	here is `unknown`-vetted: react-roblox exports the internals object (the
+	same channel upstream React DOM exposes for testing tools — RTL-js depends
+	on its equivalent) but publishes no types for it, so we declare the minimal
+	shape we consume and verify with runtime checks. Validated against
+	react-roblox 17.2.1 by the Phase 0 spike; see docs/EVENT_DISPATCH.md.
+]]
 
 local ReactRoblox = require("@pkg/ReactRoblox")
 
@@ -41,7 +43,7 @@ local function getCurrentProps(instance: Instance): UnknownMap?
 
 	-- Vetted unknown cast: callability is established by the guard above;
 	-- typeof checks do not narrow `unknown` to a callable type.
-	local getProps = getFiberCurrentPropsFromNode :: (Instance) -> unknown
+	local getProps = getFiberCurrentPropsFromNode :: (instance: Instance) -> unknown
 
 	local props = getProps(instance)
 	if typeof(props) ~= "table" then

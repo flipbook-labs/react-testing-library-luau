@@ -1,9 +1,11 @@
--- Binds every query to a container, giving the ergonomic form used in tests:
---
---   local queries = within(container)
---   queries.getByText("Log in")
---
--- render() in the react-testing package spreads these onto its result.
+--[[
+	Binds every query to a container, giving the ergonomic form used in tests:
+
+	  local queries = within(container)
+	  queries.getByText("Log in")
+
+	render() in the react-testing package spreads these onto its result.
+]]
 
 local displayValue = require("./queries/displayValue")
 local placeholderText = require("./queries/placeholderText")

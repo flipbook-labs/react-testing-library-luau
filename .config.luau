@@ -11,4 +11,13 @@ return {
 			repo = ".",
 		},
 	},
+	lute = {
+		lint = {
+			ruleconfigs = {
+				if_same_then_else = {
+					off = false,
+				},
+			},
+		},
+	},
 }

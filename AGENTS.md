@@ -14,7 +14,7 @@ Complete every step below before you write any code, tests, changelog entries, o
    rokit install && lute run install
    ```
 
-   `rokit install` puts `lute`, `luau-lsp`, `stylua`, and `selene` on PATH. `lute run install` vendors the Lute dependencies into `.lpm/<name>@<rev>` folders, which scripts require through the `@lpm` alias, and installs the Roblox runtime dependencies from Wally into `Packages/`. The shared skills library is a dev dependency, so it lands in `.lpm/` for you to read but is not shipped with the package. Without this step the skills are not on disk.
+   `rokit install` puts `lute`, `luau-lsp`, and `stylua` on PATH. `lute run install` vendors the Lute dependencies into `.lpm/<name>@<rev>` folders, which scripts require through the `@lpm` alias, and installs the Roblox runtime dependencies from Wally into `Packages/`. The shared skills library is a dev dependency, so it lands in `.lpm/` for you to read but is not shipped with the package. Without this step the skills are not on disk.
 
 2. Find the skills folder: it's `.lpm/agent-skills@<rev>`, where `<rev>` is the one pinned for `agent-skills` in [`pkg.luau`](pkg.luau). Use that path wherever `<skills>` appears below.
 
@@ -39,7 +39,7 @@ Skills are living documents. When your work here contradicts a skill (a renamed 
 
 ## Repo specifics
 
-- Toolchain is managed with [Rokit](https://github.com/rojo-rbx/rokit). Run `rokit install` once to get `lute`, `luau-lsp`, `stylua`, and `selene` on PATH.
+- Toolchain is managed with [Rokit](https://github.com/rojo-rbx/rokit). Run `rokit install` once to get `lute`, `luau-lsp`, and `stylua` on PATH.
 - `lute run --list` shows the available scripts: `install`, `build`, `lint`, and `analyze`.
 - This library is for unit tests only. It is consumed inside Jest specs (`*.spec.luau` run via `lute run test`) and has no supported use outside a Jest context.
 - Releases are handled by the [Changewrite](https://github.com/flipbook-labs/changewrite) action. Unreleased entries live as partials in [`.changes/`](.changes) and are assembled into [`CHANGELOG.md`](CHANGELOG.md) at release time. Add a `.changes/` entry for any user-facing change.

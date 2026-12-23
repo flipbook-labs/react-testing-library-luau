@@ -1,7 +1,9 @@
--- Queries by displayed text: the `Text` property of TextLabels and
--- TextButtons. TextBoxes are excluded — their `Text` is a user-editable
--- value, queried via displayValue instead (mirrors upstream testing-library,
--- where getByText ignores inputs).
+--[[
+	Queries by displayed text: the `Text` property of TextLabels and
+	TextButtons. TextBoxes are excluded — their `Text` is a user-editable
+	value, queried via displayValue instead (mirrors upstream testing-library,
+	where getByText ignores inputs).
+]]
 
 local matching = require("../matching")
 local queryEngine = require("../queryEngine")

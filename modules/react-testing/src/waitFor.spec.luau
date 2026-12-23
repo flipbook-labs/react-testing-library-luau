@@ -1,7 +1,7 @@
 local JestGlobals = require("@pkg/JestGlobals")
 local React = require("@pkg/React")
 
-local ReactTesting = require("@self")
+local ReactTesting = require("@reacttesting")
 local waitFor = require("./waitFor")
 
 local describe = JestGlobals.describe

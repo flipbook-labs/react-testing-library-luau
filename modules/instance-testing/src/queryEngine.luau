@@ -1,13 +1,15 @@
--- Internal: turns a `queryAll` primitive into the four synchronous query
--- variants with consistent error behavior:
---
---   queryAll  -> { Instance }        (possibly empty)
---   query     -> Instance?           (errors if more than one match)
---   getAll    -> { Instance }        (errors if empty)
---   get       -> Instance            (errors if empty or more than one match)
---
--- The async find/findAll variants live in the react-testing package, built on
--- waitFor.
+--[[
+	Internal: turns a `queryAll` primitive into the four synchronous query
+	variants with consistent error behavior:
+
+	  queryAll  -> { Instance }        (possibly empty)
+	  query     -> Instance?           (errors if more than one match)
+	  getAll    -> { Instance }        (errors if empty)
+	  get       -> Instance            (errors if empty or more than one match)
+
+	The async find/findAll variants live in the react-testing package, built on
+	waitFor.
+]]
 
 local prettyInstanceTree = require("./prettyInstanceTree")
 
@@ -78,7 +80,7 @@ local function buildVariants<M, O>(
 	}
 end
 
-local function collectDescendants(container: Instance, predicate: (Instance) -> boolean): { Instance }
+local function collectDescendants(container: Instance, predicate: (instance: Instance) -> boolean): { Instance }
 	local matched: { Instance } = {}
 	for _, descendant in container:GetDescendants() do
 		if predicate(descendant) then
