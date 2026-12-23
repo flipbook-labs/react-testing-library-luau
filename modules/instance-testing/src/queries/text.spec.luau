@@ -160,7 +160,7 @@ describe("matcher options", function()
 
 		local found = text.get(container, "money", {
 			normalizer = function(value)
-				return string.lower(value)
+				return value:lower()
 			end,
 		})
 

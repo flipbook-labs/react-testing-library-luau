@@ -1,10 +1,12 @@
--- Polls a callback until it stops throwing or the timeout elapses (in
--- seconds, matching task.wait). Ported from storyteller's test-utils, with
--- one addition: each attempt first flushes pending React work. Under the
--- mock scheduler (jest), state updates made outside act — timer callbacks,
--- signal handlers — are queued but never rendered until something flushes
--- them; without this, findBy* would poll a permanently stale tree. This is
--- the same role RTL-js's asyncWrapper/act integration plays.
+--[[
+	Polls a callback until it stops throwing or the timeout elapses (in
+	seconds, matching task.wait). Ported from storyteller's test-utils, with
+	one addition: each attempt first flushes pending React work. Under the
+	mock scheduler (jest), state updates made outside act — timer callbacks,
+	signal handlers — are queued but never rendered until something flushes
+	them; without this, findBy* would poll a permanently stale tree. This is
+	the same role RTL-js's asyncWrapper/act integration plays.
+]]
 
 local ReactRoblox = require("@pkg/ReactRoblox")
 

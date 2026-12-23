@@ -3,14 +3,14 @@
 Set up the toolchain and dependencies once:
 
 ```sh
-rokit install      # toolchain (lute, rojo, darklua, selene, stylua, wally, ...)
+rokit install      # toolchain (lute, rojo, darklua, stylua, wally, ...)
 lute run install   # Lute packages + Wally dependencies
 ```
 
 Then run the checks before you open a pull request:
 
 ```sh
-lute run lint      # selene + stylua
+lute run lint      # code-quality (lute lint + stylua)
 lute run analyze   # strict typecheck (luau-lsp, new solver)
 lute run test      # jest via rocale-cli cloud execution
 ```

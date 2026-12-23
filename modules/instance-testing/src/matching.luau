@@ -8,12 +8,12 @@ type TextMatch = types.TextMatch
 type TextMatchOptions = types.TextMatchOptions
 
 local function defaultNormalizer(text: string): string
-	local trimmed = string.match(text, "^%s*(.-)%s*$") or text
-	local collapsed = string.gsub(trimmed, "%s+", " ")
+	local trimmed = text:match("^%s*(.-)%s*$") or text
+	local collapsed = trimmed:gsub("%s+", " ")
 	return collapsed
 end
 
-local function getNormalizer(options: TextMatchOptions?): (string) -> string
+local function getNormalizer(options: TextMatchOptions?): (text: string) -> string
 	if options ~= nil and options.normalizer ~= nil then
 		return options.normalizer
 	end
@@ -32,14 +32,14 @@ local function matches(rawText: string, instance: Instance, matcher: TextMatch, 
 	local pattern = if options ~= nil and options.pattern ~= nil then options.pattern else false
 
 	if pattern then
-		return string.match(normalized, matcher) ~= nil
+		return normalized:match(matcher) ~= nil
 	end
 
 	if exact then
 		return normalized == matcher
 	end
 
-	return string.find(string.lower(normalized), string.lower(matcher), 1, true) ~= nil
+	return normalized:lower():find(matcher:lower(), 1, true) ~= nil
 end
 
 return {

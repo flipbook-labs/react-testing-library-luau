@@ -26,7 +26,7 @@ local function describeInstance(instance: Instance): string
 
 	local testIdPrefix = configure.getConfig().testIdAttribute .. "="
 	for _, tag in CollectionService:GetTags(instance) do
-		if string.sub(tag, 1, #testIdPrefix) == testIdPrefix then
+		if tag:sub(1, #testIdPrefix) == testIdPrefix then
 			table.insert(details, tag)
 		end
 	end

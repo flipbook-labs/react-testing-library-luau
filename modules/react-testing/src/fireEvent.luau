@@ -1,14 +1,16 @@
--- Simulates events on rendered instances. Two mechanisms, chosen per event
--- (see docs/EVENT_DISPATCH.md):
---
---   A. Listener invocation — look up the handler react-roblox registered for
---      the event prop and call it directly, wrapped in act. Used for pointer
---      events, which user-level Luau cannot trigger for real.
---   B. Real engine triggers — where Luau can cause the actual signal
---      (property sets, CaptureFocus), do that; react-roblox's own connection
---      runs the handler.
---
--- Event names are Roblox event names (activated, textChanged), not DOM names.
+--[[
+	Simulates events on rendered instances. Two mechanisms, chosen per event
+	(see docs/EVENT_DISPATCH.md):
+
+	  A. Listener invocation — look up the handler react-roblox registered for
+	     the event prop and call it directly, wrapped in act. Used for pointer
+	     events, which user-level Luau cannot trigger for real.
+	  B. Real engine triggers — where Luau can cause the actual signal
+	     (property sets, CaptureFocus), do that; react-roblox's own connection
+	     runs the handler.
+
+	Event names are Roblox event names (activated, textChanged), not DOM names.
+]]
 
 local React = require("@pkg/React")
 local ReactRoblox = require("@pkg/ReactRoblox")
@@ -56,8 +58,7 @@ local function mouseEnter(instance: GuiObject)
 end
 
 local function mouseLeave(instance: GuiObject)
-	local position = instance.AbsolutePosition
-	custom(instance, React.Event.MouseLeave, position.X - 1, position.Y - 1)
+	custom(instance, React.Event.MouseLeave, instance.AbsolutePosition.X - 1, instance.AbsolutePosition.Y - 1)
 end
 
 -- Mechanism B helpers ------------------------------------------------------

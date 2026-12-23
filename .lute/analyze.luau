@@ -1,4 +1,4 @@
-local FlipbookBatteries = require("@lpm/flipbook-batteries@v0.13.1")
+local FlipbookBatteries = require("@lpm/flipbook-batteries@v0.14.0")
 local path = require("@std/path")
 local system = require("@std/system")
 
@@ -36,11 +36,14 @@ local function analyzeRobloxSource()
 	})
 
 	for _, pkg in project.PACKAGES do
+		-- jsdotlua/react@17.2.1's ReactElement and roblox/jest-globals@3.21.0's
+		-- afterEach types do not check under Luau's new type solver.
 		run("luau-lsp", {
 			"analyze",
 			`--sourcemap={project.SOURCEMAP_PATH}`,
 			`--defs={globalDefsPath}`,
 			"--settings=./.vscode/settings.json",
+			"--flag:LuauSolverV2=false",
 			pkg.sourcePath,
 		})
 	end
